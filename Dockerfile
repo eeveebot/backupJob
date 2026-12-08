@@ -1,13 +1,13 @@
 FROM docker.io/alpine:3
 
 RUN set -exu \
-  # coreutils provides uuidgen used by backup.sh
   && apk add \
     --no-cache \
     bash \
     coreutils \
     tar \
-    s3cmd
+    s3cmd \
+    uuidgen
 
 COPY src/backup.sh /usr/local/bin/backup.sh
 COPY src/restore.sh /usr/local/bin/restore.sh
