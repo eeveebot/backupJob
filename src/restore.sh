@@ -40,7 +40,7 @@ TMPFILE="$(mktemp /tmp/restore-XXXXXX.tar.gz)"
 trap 'rm -f "${TMPFILE}"' EXIT
 
 echo "Downloading backup ${RESTORE_BACKUP_ID} from s3://${S3_BUCKET}/${S3_KEY}"
-if ! s3cmd -c /tmp/.s3cfg get "s3://${S3_BUCKET}/${S3_KEY}" "${TMPFILE}"; then
+if ! s3cmd -c /tmp/.s3cfg get --force "s3://${S3_BUCKET}/${S3_KEY}" "${TMPFILE}"; then
   echo "ERROR: Download failed for backup ${RESTORE_BACKUP_ID}" >&2
   exit 1
 fi
